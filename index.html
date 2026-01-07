@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyamory Karaoke - Christmas Party sa Casa Consuelo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #f1faee;
+            --accent-color: #a8dadc;
+            --dark-color: #1d3557;
+            --glow-color: #ff9e00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1d3557, #457b9d);
+            color: var(--secondary-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation-name: fall, sway;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(20px);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--glow-color);
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color);
+            }
+            to {
+                text-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .karaoke-section {
+            background-color: rgba(29, 53, 87, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .karaoke-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background-color: #d62828;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .voice-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .full-text-section {
+            background-color: rgba(29, 53, 87, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .text-word {
+            display: inline-block;
+            margin: 0 3px;
+            padding: 3px 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .text-word:hover {
+            background-color: rgba(255, 158, 0, 0.3);
+            transform: scale(1.1);
+        }
+
+        .text-word.active {
+            background-color: var(--primary-color);
+            color: white;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .gallery-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            filter: hue-rotate(90deg) saturate(150%);
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .santa-section {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(230, 57, 70, 0.2);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .santa-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .santa-section p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: var(--accent-color);
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .gallery-section {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="snow-container" id="snowContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-music"></i> Polyamory Karaoke</h1>
+            <p class="subtitle">Christmas Party sa Casa Consuelo</p>
+        </header>
+
+        <div class="main-content">
+            <section class="karaoke-section">
+                <div class="karaoke-controls">
+                    <button class="control-btn" id="playBtn"><i class="fas fa-play"></i> Play</button>
+                    <button class="control-btn" id="pauseBtn"><i class="fas fa-pause"></i> Pause</button>
+                    <button class="control-btn" id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+
+                <div class="voice-selector">
+                    <label for="voiceSelect">Piliin ang Boses:</label>
+                    <select id="voiceSelect">
+                        <option value="male">Lalaki</option>
+                        <option value="female">Babae</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="full-text-section">
+                <div id="fullText">
+                    <!-- The full text will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <section class="gallery-section">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/santa1/300/250.jpg" alt="Santa Claus" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h3>Santa Claus</h3>
+                        <p>Ang hari ng mga regalo</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/reindeer1/300/250.jpg" alt="Reindeers" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h3>Mga Reindeers</h3>
+                        <p>Mga kasama ni Santa</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/christmas1/300/250.jpg" alt="Christmas Party" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h3>Pasko</h3>
+                        <p>Panahon ng pagbigayan</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/polyamory1/300/250.jpg" alt="Polyamory" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h3>Polyamory</h3>
+                        <p>Maraming pag-ibig</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="santa-section">
+                <h2><i class="fas fa-gift"></i> Mensahe ni Santa</h2>
+                <p>
+                    Ang gusto nina Santa Claus maraming asawang reindeers. Gusto nina Santa mangabit, anong selos big no for that. 
+                    Hanap lang may mapapala marami masaya! Pinagsisihin na nina Santa yung the one dapat the ones na tayo.
+                </p>
+                <p>
+                    Damihin natin ang ating mga kabit. Para lahat loyal kasi ang loyal lahat masaya the more the better!
+                </p>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Polyamory Karaoke - Christmas Party sa Casa Consuelo</p>
+            <p>Created with <i class="fas fa-heart"></i> for Santa and his reindeers</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <p id="notificationText">Nagsasalita ang AI voice!</p>
+    </div>
+
+    <script>
+        // Full text from the user
+        const fullText = `Dear Christmas Party Sa Casa Consuelo ng Mr & Mistresses para sa mga mister kabit at maraming mga kabit
+
+Hirap maging masaya e noh kasi ang natutunan ko sa relationship isang kaibigan, isang jowa lang, isang kasal lahat divorce kasi dapat isa lamang maging kaibigan for life. Putangina ng mga yun. Nakakasira ng friendship ang relationship. Kasi isang kausap lamang na mamahalin lahat huwag mahalin kasi isa lang pwede. Kasi sa friendship kasi no cheating involved. Kasi kung gusto mo maraming partners for life. Tama nga naman sina Batman damulag. Hindi nga magwowork ang isang relationship sa sobrang quantity. Dapat quality lang kasi putangina kapag isa lang titirahan mo hanggang casual lang yung iba. No extensions yung iba umalis yung iba bibitaw kasi ang monogamy isang consent lang at yung iba wala ng consent. At once na married na yung 1 is to 1 lahat magmomove on na kasi isa lang pwede. At dito na papasok yung tinatawag na adultery vs. polygamy ang adultery kasi kapag isa lang pwede mahalin na kaibigan ang best friend kasi isa lang pwede. Wala tayong tinatawag na best friends to lovers. Wala tayong tinatawag na 24 hours iikutan para sa lahat. Kasi kapag nagdrama yung isang katutak na leon, dragones, mga diego silangs at iba pa. Talagang sila pa makikipagbreak tapos ako pa yung hindi makikipagbreak pero ang problema kasi kung hindi mo mamahalin yung mga yun. Dito na papasok yung tinatawag natin na lokohang isla. Kapag naging sila na yung mga kaibigan mong babae eh sana naging more than merrier girlfriends kami more than that. Este maraming reindeers masaya. Pero friends lang pwede e may iba na e. Ang gagawin ko move on sana 1 is to many nalang ako kaysa sumulpot ako sa isang siglo na 1 is to 1 lang. E ang probelma sa 24 hours ikot natauhan sila may kawawang isla. At kapag nakarating ito kayna rebound alangan naman mamahalin ko pa mga yun sila na. Ang tawag sa kanila tanga. Kung isa lang iikutin mo hindi mo ma-sasave yung mga best friends mong mga kabit. Sobrang ginaw ng outer space noh. Pero ang problema hindi sya yung buwan, hindi sya yung araw at gabi. Kundi isang mundong ginagalawan nya earth sa may araw lang. At yung mga 8 planeta ng solar system papakawalan na mga yun. Kasi hindi pwede sya lang wala ng iba kasi dapat sila lang wala ng iba. Anong isang nararamdaman marami dapat kasi lahat ng singles may nararamdaman kahit hindi kausap yung ibang isla. Sila dapat maghabol walang ibang isla focus lahat sa sun kasi Santa Claus reindeers ay aking solar system panel. Akala nyo kasi madali lang magmove on sobrang hirap. Kasi kapag ang half ng universe, planeta at mental math pa yan. Kung ipapythagorean theorem mo yung hypotenuse love triangle. Hirap lagi nalang tayo nag-aaway magkaiba nga yung 1 is to 1 sa mga ex vs. bagong mga planeta kasi kapag hindi nakamove on sina ex dahil sya nakipagbreak kaya nasira friendship. Dapat may iba na yan. Kaya magulo pala ang rebound relationship. Kapag pinantal mo yung bigat na nararamdaman mo sa dingding. E pano nga kung nabisto sya nagcheat. Cheat ko rin sila pero dapat friends lang pwede ang bigat sa kaloob-looban pala ang polyamory. Pero ginagamit lang yung term na break kasi 1 is to 1 = hindi ko sila mahal kasi ang isang equation at division ng mga ex isa lang pwede kaibiganin at mamahalin habambuhay. Kasi kung ayaw nyo kagatin ang mga Santa Claus presents ko bawal ibigay ni Santa Claus trillion pesos jowas. Kung 1 is to 1 lang pwede sa kanya. Ilan ba reindeer jowas nina Santa Claus the more trillion asawas marami kausap safe lahat ng mga isla basta lahat walang sabit. Kapag nagalit mga reindeers nina Santa Claus sa inyo. Hindi na namin kasalanan yun. Kami ang mga kadenang regalong ginto bibigyan kita ng challenge. Bibigyan ko yung trilyon pesos jowas kung ibibigay mo sakin yung multiplication table na magparami ng asawas sa isla. Tignan mo sina King Solomon yung mahal ko mga yun sana happy sila ang move on masaya maraming kaibigan basta lahat walang boyfriends. Kasi ang adultery pag puso problema kailangan na natin kailangan yung mga kaibigan na may iba kasi kung itatansya ko yung 24 hours ikot sa ibang isla na tapos na mangyari lahat ng mga bagay dito sa mundo. Sasabihin nina ex na may third party bakit hindi ka na nagsasabi ng i love you may iba ka na noh kaya hindi ka loyal ang tawag nga doon ay cheating. Kaya lang nakikipagbreak yung boyfriends o adultery kasi hindi faithful yung may harang ang 2 timer na adultery hindi na sya safe. Bakit nya hindi mamahalin yung putanginang dragon nayan. Alangan ibusted nya pa yun. Um-oo na sya e edi magcheat sila cheat narin ako bahala sila sa buhay. Ang tanga e bakit isa lang. Ilan ba comets, asteroids, spacebelts lahat ng mga yun ikakasal lahat sa building. Kaya magkaiba ang friends vs. relationships kasi concubinage vs. adultery nga yun. Pero ang pinagkaiba nga lang sa mga concubinage single safe maraming ka-i love you han ng mga friends atlis lahat committed kasi friends lang pwede. Pero sa relationships naman ng adultery mga naiwang ka-ilove youhan sa adultery kasi batuhang bola bakit mo ginawa sakin ito akala ko ba tayo na. Diba kinalimutan mo na mga ex mong 1 is to 1 bakit binabalikan parin kaya pala magkaiba yung hindi makamove on sa nakamove on na kasi yung mga ex na nakipagbreak sila na ni rebound na isla. File na kami pa talaga ng divorce papers kasi isa lang pwede. Damihin natin ang ating mga kabit. Para lahat loyal kasi ang loyal lahat masaya the more the better pero kapag isa lang loyal pero lahat hindi nagtatangahan lang kami ng mga yun break sila isa isa yung friendships sira nga. Kung ako si Santa Claus sya hari at sila yung mga reyna reindeers. Magkaiba kasi open vs close relationship. Ang open lahat maraming gusto basta single lahat imbitado sa party friends lang pwede ok nayun walang relationship destructions. Pero kung close relationship lang pwede ang close isa lang hindi makamove on kasi malaki impact ng first love yun ay yung patay na patay sila sayo. Yung feelings dapat tatagal yun focus lahat sa isa. Kasi hindi ka mahal ng mga yun isa lang. Haynako ang tanga ng mga yun. Damihin natin yang mga Santa Claus sa party. Pag sila nagalit magagalit din si Santa alangan namin iiyak si Santa kasalanan pa ba nya yung break kasalanan nila yun ang adultery kasi isang kaibigan wag kaibigan ang lahat putangina nila sakit sa ulo. Basag bote edi mahal ko sila utak anong puso paiiralin pass ako dyan. Ayaw nina Santa maging biktima ng karahasan ang kasal kasi sya lang wala ng iba lahat may iba na dapat. Hayna nako hindi ko kayo mahal. Edi pakasalan ko ang maraming mga kabit huwag na tayo focus sa mga pangangalunya nayun. Ang tawag sa kanila tanga. Huwag na pakasalan yung mga nangangalunya kasi divorce law yun. Open marriage na tayo kakapit basta single safe akin ang mga yun lahat sila akin. Kung nahuli man si Santa Claus ng maraming reindeers matuto tayong mangalahati ng nararamdaman matuto. At matuto tayong magcommit lahat ng mga baraha nina Santa, regalos, christmas door decoration ang akin, akin ang aking party mahal ko ang aking mga party. Kapag nabisto mahal ko sila friends tayo diba mahal ko mga kabit ko ganun! Bawal bigyan nina Santa Claus ang mga regalo kung sa pangangalunya babagsak ang waterbase fire ng eroplano. Ibibigay lang nina Santa Claus ang lahat ng islang kabit para lang sa lahat ng mga mahal ko sila basta single safe. Panalo mahal ko sila utak hanap nalang pero pag puso yung pinaiikutan ex vs third party mamamatay yung kawawang eroplano. Hindi na sya yung taong nakikita natin ibang tao na kaya ang tawag sa kanya tanga. Isabatas na pinas ang polygamy law dito ngayon din!!!!. Normal lang ang maraming crush wala nga lang bisto marami talagang gusto pero walang ibig sabihin yun pero kung taken na lahat bagsak eroplano F.O. na mga yun friendship over. Kasi ang goal ni Santa lahat reregaluhin ngayong pasko pakasalan ang maraming kabit ngayon din!!!!.. Immature talaga edad bente siyam pero edad trenta agaw isla na ayoko na sa F2 puro 1 is to 1 lang pwede dadami nga ex 24 hours ikot sa isa lahat magchecheat. Pero kung polyamory lahat ikot no cheat involved kahit kausapin at lahat ko lahat isa isa na may pahintulot ng gobyerno at kongreso walang labis walang kulang. Lahat may pinaglalaban may pinanghuhugotan. Lahat walang backfire. Kung kakapit ka sa online dating na monogamous gg ka huwag kausapin lahat isa lang pwede. Pero kung online non-monogamy or polygamy lahat safe walang kawawang isla. Marami ka parin mga kaibigan na maging more than everything. Ang gusto nina Santa Claus maraming asawang reindeers. Gusto nina Santa mangabit anong selos big no for that. Hanap lang may mapapala marami masaya!!!!!!. Pinagsisihin na nina Santa yung the one dapat the ones na tayo. At para sa Mr. & Mrs. Casa Consuelo bahala kayo sa buhay nyo diko kaya yan. Friends lang pwede mas ok nayun kasi kung may third party involved lahat mag-checheat edi cheat ko rin sila edi mahal ko mga kabit ko ulit ganun!!!!! I want you to become happy. I want you to become the more the merrier. Lahat ng mga Santa nanay reindeers ko ay aking mga Santa tatay. Isabatas na yung polygamy law dito kaya pinaka-hate ko valentines day for last 10 years. Kasi pag isa lang lahat magchecheat putangina nila. Edi maraming ka fling, Ka-MU at iba. Damihin natin ang ating mga kabit sa valentines day ngayon. Kung ayaw nyo magalit sina Santa Claus kasi friends lang pwede edi damihin natin mahal ko sila Santa regalos lahat sila ganun. Ako sina Santa Dragon at sila mga kabit kong dragon kapagod kung stick to one. Dapat stick to lahat para walang tanga yung iba. Friends nyo si Santa diba mahal ko mga yun. Pakasalan silang lahat ayoko sa lahat yung GG ha anong isang nanay. Damihin natin mga nanay. Gusto isukli ni Santa yung buong pagmamahal para sa lahat ng mga concubinage. Ang ayaw ni Santa yung adultery kasi ang isang nanay dadami ex nanays sa ilog ex vs third party ang tawag sa kanila tanga. Damihin natin contract ha damihin natin jowas. Si Santa Claus gusto marami masaya ganun!!!!`;
+
+        // Split text into words and wrap each word in a span
+        function wrapWordsInSpans() {
+            const fullTextElement = document.getElementById('fullText');
+            const words = fullText.split(' ');
+            
+            words.forEach(word => {
+                const span = document.createElement('span');
+                span.className = 'text-word';
+                span.textContent = word + ' ';
+                fullTextElement.appendChild(span);
+            });
+        }
+
+        // Initialize the text
+        wrapWordsInSpans();
+
+        // Snow effect
+        function createSnowflakes() {
+            const snowContainer = document.getElementById('snowContainer');
+            const snowflakeSymbols = ['❄', '❅', '❆'];
+            
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's, ' + Math.random() * 2 + 1 + 's';
+                snowflake.style.opacity = Math.random();
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        // Initialize snowflakes
+        createSnowflakes();
+
+        // Text-to-speech functionality
+        let speechSynthesis = window.speechSynthesis;
+        let voices = [];
+        let currentVoiceIndex = 0;
+        let isPlaying = false;
+        let currentWordIndex = 0;
+        let wordsInCurrentSong = [];
+
+        function populateVoiceList() {
+            voices = speechSynthesis.getVoices();
+        }
+
+        populateVoiceList();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoiceList;
+        }
+
+        function getSelectedVoice() {
+            const voiceSelect = document.getElementById('voiceSelect').value;
+            return voices.filter(voice => {
+                if (voiceSelect === 'male') {
+                    return voice.name.includes('Male') || voice.name.includes('David') || voice.name.includes('Daniel');
+                } else {
+                    return voice.name.includes('Female') || voice.name.includes('Karen') || voice.name.includes('Samantha');
+                }
+            })[0] || voices[0];
+        }
+
+        function speakText(text, onEnd) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog
+            utterance.voice = getSelectedVoice();
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            utterance.onend = function() {
+                if (onEnd) onEnd();
+            };
+
+            speechSynthesis.speak(utterance);
+            showNotification('Nagsasalita ang AI voice!');
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Karaoke functionality
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const textWords = document.querySelectorAll('.text-word');
+
+        playBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                playKaraoke();
+            }
+        });
+
+        pauseBtn.addEventListener('click', () => {
+            isPlaying = false;
+            if (speechSynthesis.speaking) {
+                speechSynthesis.pause();
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            isPlaying = false;
+            currentWordIndex = 0;
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            resetWordHighlights();
+        });
+
+        function playKaraoke() {
+            if (!isPlaying || currentWordIndex >= textWords.length) {
+                isPlaying = false;
+                currentWordIndex = 0;
+                return;
+            }
+
+            const currentWord = textWords[currentWordIndex];
+            highlightWord(currentWord);
+            speakText(currentWord.textContent.trim(), () => {
+                currentWordIndex++;
+                setTimeout(() => {
+                    playKaraoke();
+                }, 500);
+            });
+        }
+
+        function highlightWord(word) {
+            resetWordHighlights();
+            word.classList.add('active');
+        }
+
+        function resetWordHighlights() {
+            textWords.forEach(word => {
+                word.classList.remove('active');
+            });
+        }
+
+        // Click to speak individual words
+        textWords.forEach(word => {
+            word.addEventListener('click', () => {
+                highlightWord(word);
+                speakText(word.textContent.trim());
+            });
+        });
+
+        // Image effects
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach(item => {
+            const img = item.querySelector('.gallery-img');
+            
+            item.addEventListener('mouseenter', () => {
+                img.style.filter = 'hue-rotate(90deg) saturate(150%)';
+                img.style.boxShadow = '0 0 20px var(--glow-color)';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                img.style.filter = '';
+                img.style.boxShadow = '';
+            });
+        });
+    </script>
+</body>
+</html>
